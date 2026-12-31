@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Financial Rider | Is your finance data ready for AI?</title>
+<meta name="description" content="AI data readiness assessments, data foundations and finance applications for multi-site companies with lean finance teams. Built by a finance leader who has run FP&amp;A at PE-backed companies." />
+<link rel="canonical" href="https://financialrider.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Financial Rider" />
+<meta property="og:title" content="Financial Rider | Is your finance data ready for AI?" />
+<meta property="og:description" content="AI data readiness assessments, data foundations and finance applications for multi-site companies with lean finance teams. Built by a finance leader who has run FP&amp;A at PE-backed companies." />
+<meta property="og:url" content="https://financialrider.com/" />
+<meta property="og:image" content="https://financialrider.com/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0B1628" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0B1628; --navy-mid: #132240; --navy-light: #1E3460;
+    --steel: #4A7FA5; --steel-light: #7AAEC8; --steel-dim: #2E5C7A; --steel-pale: #C8DDE8;
+    --charcoal: #2A3547; --muted: #7A8898; --line: rgba(74,127,165,0.22);
+    --white: #FFFFFF; --off-white: #EEF2F5;
+    --wrong: #E58A8A; --right: #6FCF97;
+    --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 112px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--navy); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px); }
+  /* big monitors: scale the whole page up so it fills more of the screen */
+  @media (min-width: 1500px) { html { zoom: 1.1; } }
+  @media (min-width: 1800px) { html { zoom: 1.2; } }
+  h1, h2 { font-family: 'Playfair Display', serif; font-weight: 900; letter-spacing: -0.03em; margin: 0; }
+  h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; }
+  h3 { font-size: 19px; font-weight: 600; margin: 0 0 var(--s1); letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .lede { color: var(--steel-pale); font-weight: 300; font-size: clamp(17px, 1.6vw, 20px); max-width: 58ch; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform 240ms var(--spring); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible { outline: 2px solid var(--steel-light); outline-offset: 3px; }
+  .btn-primary { background: var(--steel); color: var(--white); box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -8px rgba(74,127,165,.55); }
+  .btn-primary:hover { background: #5890B6; }
+  .btn-quiet { color: var(--steel-pale); border: 1px solid var(--line); }
+  .btn-quiet:hover { border-color: var(--steel); }
+  .btn-dark { background: var(--navy); color: var(--white); box-shadow: 0 10px 24px -10px rgba(11,22,40,.5); }
+  .btn-dark:hover { background: var(--navy-mid); }
+  .btn-dark:focus-visible { outline-color: var(--steel); }
+
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(11,22,40,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: var(--s3); }
+  nav img { height: 40px; width: auto; display: block; }
+  .navlinks { display: flex; gap: var(--s3); align-items: center; font-size: 15px; }
+  .navlinks a:not(.btn) { color: var(--steel-pale); text-decoration: none; }
+  .navlinks a:not(.btn):hover { color: var(--white); }
+  .navlinks a:focus-visible { outline: 2px solid var(--steel-light); outline-offset: 4px; border-radius: 2px; }
+  .navlinks .btn { padding: 10px 18px; font-size: 14px; }
+  @media (max-width: 860px) { .navlinks a:not(.btn) { display: none; } nav img { height: 32px; } }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: var(--s5) 0 var(--s6); }
+  .hero::before { content: ''; position: absolute; inset: -20% -10% auto auto; width: 900px; height: 900px; pointer-events: none; background: radial-gradient(circle at center, rgba(74,127,165,.20), transparent 62%); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--s5); align-items: center; position: relative; }
+  .hero h1 { font-size: clamp(42px, 5.8vw, 76px); line-height: 1.02; margin-bottom: var(--s3); }
+  .hero .lede { margin-bottom: var(--s4); }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .byline { margin-top: var(--s4); color: var(--muted); font-size: 15px; }
+  @media (max-width: 980px) { .hero .wrap { grid-template-columns: minmax(0,1fr); gap: var(--s4); } }
+
+  /* the two answers */
+  .ask { background: #F6F7FA; color: #1B2333; border-radius: 14px; overflow: hidden; font-size: 15px; line-height: 1.55;
+    box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 24px 60px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(122,174,200,.25); }
+  .ask-q { padding: 16px 20px; background: #E9ECF2; border-bottom: 1px solid #D9DEE7; }
+  .ask-q small { display: block; font-size: 12px; color: #6B7488; }
+  .ask-q strong { font-size: 16px; }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; }
+  .ans { padding: 18px 20px 20px; position: relative; }
+  .ans + .ans { border-left: 1px solid #E1E5EC; background: var(--white); }
+  .ans .src { font-size: 12px; color: #6B7488; margin-bottom: 6px; }
+  .ans .big { font-family: 'DM Mono', monospace; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .ans.raw .big { color: #8A93A5; text-decoration: line-through; text-decoration-color: #C0564A; text-decoration-thickness: 2px; }
+  .ans ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; font-size: 13.5px; }
+  .ans.raw li { padding-left: 20px; position: relative; color: #4A5568; }
+  .ans.raw li::before { content: '×'; position: absolute; left: 2px; top: -1px; color: #C0564A; font-weight: 600; }
+  .ans table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+  .ans td { padding: 4px 0; border-bottom: 1px solid #EDF0F4; }
+  .ans td.n { text-align: right; font-family: 'DM Mono', monospace; font-variant-numeric: tabular-nums; }
+  .ans tr.total td { border-bottom: 0; border-top: 1.5px solid #1B2333; font-weight: 600; }
+  .neg { color: #A3412F; } .pos { color: #2D6A4F; }
+  .tie { margin-top: 10px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: #2D6A4F; }
+  .ans.good { opacity: 0; transform: translateX(8px); animation: in 600ms var(--spring) 700ms forwards; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ans.good { animation: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+  @media (max-width: 560px) { .answers { grid-template-columns: 1fr; } .ans + .ans { border-left: 0; border-top: 1px solid #E1E5EC; } }
+  .ask-foot { padding: 10px 20px; font-size: 12px; color: #6B7488; border-top: 1px solid #E1E5EC; background: #F6F7FA; }
+
+  /* hero showcase: three rotating panels */
+  .show { min-width: 0; }
+  .stage { display: grid; }
+  .stage > .slide { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity 500ms ease, transform 600ms var(--spring); pointer-events: none; visibility: hidden; }
+  .stage > .slide.active { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) { .stage > .slide { transition: none; transform: none; } }
+  .slide { display: flex; flex-direction: column; }
+  .slide > .answers, .slide > .map, .slide > .sc-rows { flex: 1; }
+  .tabs { display: flex; gap: var(--s3); margin-top: var(--s3); justify-content: center; flex-wrap: wrap; }
+  .tab { background: none; border: 0; padding: 6px 0 8px; color: var(--muted); font: 500 14px 'DM Sans', sans-serif; cursor: pointer; position: relative; }
+  .tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); }
+  .tab .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--steel-light); transform: scaleX(0); transform-origin: left; z-index: 1; }
+  .tab[aria-selected="true"] { color: var(--white); }
+  .tab[aria-selected="true"] .bar { transform: scaleX(1); }
+  .show.playing .tab[aria-selected="true"] .bar { animation: fill 8s linear forwards; }
+  .show.paused .tab[aria-selected="true"] .bar { animation-play-state: paused; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (max-width: 560px) { .tabs { gap: 2px 18px; } .tab { font-size: 13px; } }
+  .tab:hover { color: var(--steel-pale); }
+  .tab:focus-visible { outline: 2px solid var(--steel-light); outline-offset: 4px; border-radius: 2px; }
+
+  /* scorecard panel */
+  .sc-head { padding: 16px 20px; background: #E9ECF2; border-bottom: 1px solid #D9DEE7; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+  .sc-head small { display: block; font-size: 12px; color: #6B7488; }
+  .sc-head strong { font-size: 16px; }
+  .verdict { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #FCEFD9; color: #7A4B0B; white-space: nowrap; }
+  .sc-rows { list-style: none; margin: 0; padding: 0 20px; background: var(--white); }
+  .sc-rows li { display: grid; grid-template-columns: 118px 1fr auto; gap: 12px; align-items: start; padding: 11px 0; border-bottom: 1px solid #EDF0F4; font-size: 13.5px; }
+  .sc-rows li:last-child { border-bottom: 0; }
+  .sc-rows b { font-weight: 600; }
+  .sc-rows span { color: #4A5568; }
+  .st { font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .st::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  .sc-rows .st.g, .st.g { color: #2D6A4F; } .sc-rows .st.a, .st.a { color: #A8660F; } .sc-rows .st.r, .st.r { color: #B4442F; }
+  .sc-foot { padding: 12px 20px; background: #F6F7FA; border-top: 1px solid #E1E5EC; font-size: 13px; display: grid; gap: 2px; }
+  .sc-foot span { color: #6B7488; font-size: 12px; }
+  @media (max-width: 560px) { .sc-rows li { grid-template-columns: 1fr auto; } .sc-rows li span.d { grid-column: 1 / -1; grid-row: 2; } .sc-head { flex-direction: column; align-items: flex-start; } }
+
+  /* data map panel */
+  .map { display: grid; grid-template-columns: minmax(0,1.1fr) 44px minmax(0,1fr); align-items: stretch; padding: 18px 20px; background: var(--white); }
+  .srcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .srcs li { border: 1px solid #E1E5EC; border-radius: 8px; padding: 7px 10px; font-size: 13px; display: grid; gap: 1px; background: #FBFCFD; }
+  .srcs li b { font-weight: 600; }
+  .srcs li .st { font-size: 11.5px; font-weight: 500; }
+  .wires { width: 44px; height: 100%; }
+  .wires path { fill: none; stroke: #B8C4D3; stroke-width: 1.4; }
+  .wires path.bad { stroke: #D98B7E; stroke-dasharray: 3 4; }
+  .model { align-self: center; border: 1.5px solid var(--navy); border-radius: 10px; padding: 14px; font-size: 13px; }
+  .model strong { display: block; font-size: 15px; margin-bottom: 6px; }
+  .model ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; color: #4A5568; }
+  .model li { display: flex; gap: 6px; align-items: baseline; }
+  .model li i { font-style: normal; font-weight: 700; }
+  .model li i.ok { color: #2D6A4F; } .model li i.no { color: #B4442F; }
+  @media (max-width: 560px) { .map { grid-template-columns: 1fr; gap: 12px; } .wires { display: none; } }
+
+  .proof { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(19,34,64,.55); }
+  .proof .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .proof div.item { padding: var(--s3) var(--s3) var(--s3) 0; }
+  .proof div.item + div.item { padding-left: var(--s3); }
+  .proof strong { display: block; font-size: 16px; font-weight: 600; }
+  .proof span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) { .proof .wrap { grid-template-columns: 1fr; } .proof div.item + div.item { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+
+  section.block { padding: var(--s6) 0; }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); align-items: end; margin-bottom: var(--s5); }
+  @media (max-width: 860px) { .head { grid-template-columns: 1fr; } }
+
+  .meet { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--steel); }
+  .meet div { padding: var(--s3) var(--s3) 0 0; }
+  .meet div + div { padding-left: var(--s3); border-left: 1px solid var(--line); }
+  .meet p { color: var(--steel-pale); font-size: 16px; font-weight: 300; }
+  @media (max-width: 860px) { .meet { grid-template-columns: 1fr; } .meet div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: var(--s3); } }
+  #why { padding-bottom: 0; border-top: 1px solid var(--line); }
+  .eng { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  .eng li { border-top: 1px solid var(--line); padding-top: var(--s3); }
+  .eng .who { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: var(--s1); }
+  .eng .gap { color: var(--steel-light); font-weight: 500; font-size: 15px; margin-bottom: var(--s1); }
+  .eng p { color: var(--steel-pale); font-weight: 300; font-size: 16px; }
+  @media (max-width: 860px) { .eng { grid-template-columns: 1fr; gap: var(--s3); } }
+  #work { padding-bottom: var(--s6); }
+
+  /* assessment (light band) */
+  .light { background: var(--off-white); color: var(--navy); }
+  .light .lede { color: var(--charcoal); }
+  .light h2, .light .terms h3, .light .gets b { color: var(--navy-light); }
+  .assess { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s5); align-items: start; }
+  .gets { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
+  .gets li { display: grid; grid-template-columns: 220px 1fr; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid rgba(11,22,40,.12); }
+  .gets b { font-weight: 600; }
+  .gets span { color: var(--charcoal); font-size: 16px; }
+  @media (max-width: 600px) { .gets li { grid-template-columns: 1fr; gap: 2px; } }
+  .terms { background: var(--white); border-radius: 14px; padding: var(--s4); position: sticky; top: 100px;
+    box-shadow: 0 1px 2px rgba(11,22,40,.06), 0 24px 48px -24px rgba(11,22,40,.3); }
+  .terms h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: var(--s2); }
+  .terms p { color: var(--charcoal); font-size: 16px; }
+  .terms p + p { margin-top: var(--s1); }
+  .terms .btn { margin-top: var(--s3); }
+  @media (max-width: 900px) { .assess { grid-template-columns: 1fr; } .terms { position: static; } }
+
+  /* foundation + applications */
+  .stack { display: grid; gap: var(--s3); }
+  .found { background: linear-gradient(135deg, var(--navy-light), var(--navy-mid)); border: 1px solid rgba(122,174,200,.35); border-radius: 16px; padding: var(--s4);
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s4); box-shadow: 0 24px 60px -30px rgba(0,0,0,.7); }
+  .found h3 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: var(--s1); }
+  .found p { color: var(--steel-pale); }
+  .found .sub { color: var(--steel-light); font-weight: 500; margin-bottom: var(--s2); }
+  @media (max-width: 860px) { .found { grid-template-columns: 1fr; } }
+  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .app { background: var(--navy-mid); border: 1px solid var(--line); border-radius: 12px; padding: var(--s3); }
+  .app .name { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .app .what { color: var(--steel-light); font-weight: 500; margin-bottom: var(--s1); }
+  .app p { color: var(--steel-pale); font-size: 15px; font-weight: 300; }
+  .rests { text-align: center; color: var(--muted); font-size: 14px; }
+  @media (max-width: 860px) { .apps { grid-template-columns: 1fr; } }
+
+  /* three pillars */
+  #pillars { padding-bottom: var(--s5); }
+  .path { position: relative; padding-top: 72px; }
+  .bypass { position: absolute; top: 0; left: 16.66%; width: 66.68%; height: 72px; pointer-events: none; overflow: visible; }
+  .bypass path { fill: none; stroke: var(--steel-light); stroke-width: 1.5; stroke-dasharray: 5 6; }
+  .bypass-label { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--navy); padding: 0 var(--s2); color: var(--steel-light); font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); counter-reset: p; }
+  .pillar { position: relative; display: flex; flex-direction: column; border-radius: 16px; padding: var(--s4) var(--s3) var(--s3); background: var(--navy-mid); border: 1px solid var(--line); box-shadow: 0 24px 60px -30px rgba(0,0,0,.7); }
+  .pillar::before { counter-increment: p; content: counter(p); position: absolute; top: -22px; left: var(--s3); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); border: 1px solid var(--steel); color: var(--steel-light); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px; }
+  .pillar.first { background: linear-gradient(135deg, var(--navy-light), var(--navy-mid)); border-color: rgba(122,174,200,.45); }
+  .pillar.first::before { background: var(--steel); color: var(--white); border-color: var(--steel); }
+  .pillar.maybe { background: transparent; border-style: dashed; border-color: rgba(122,174,200,.4); box-shadow: none; }
+  .pillar .name { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+  .pillar .when { color: var(--steel-light); font-weight: 500; font-size: 15px; margin: 4px 0 var(--s2); }
+  .pillar p { color: var(--steel-pale); font-size: 16px; font-weight: 300; }
+  .pillar .price { margin-top: auto; padding-top: var(--s3); }
+  .pillar .price span { display: block; border-top: 1px solid var(--line); padding-top: var(--s2); color: var(--white); font-size: 15px; font-weight: 500; }
+  .pillar a.more { display: inline-block; margin-top: var(--s2); color: var(--steel-light); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+  .pillar a.more:hover { color: var(--white); }
+  .pillar a.more:focus-visible { outline: 2px solid var(--steel-light); outline-offset: 3px; border-radius: 2px; }
+  .skip-note { display: none; }
+  @media (max-width: 860px) {
+    .path { padding-top: var(--s3); }
+    .bypass, .bypass-label { display: none; }
+    .pillars { grid-template-columns: 1fr; gap: var(--s5); }
+    .skip-note { display: block; margin-top: var(--s2); color: var(--steel-light); font-size: 14px; font-weight: 500; }
+  }
+
+  /* application previews */
+  .app { position: relative; display: flex; flex-direction: column; cursor: zoom-in; transition: transform 240ms var(--spring); }
+  .app:hover { transform: translateY(-3px); }
+  .app:hover, .app:focus-visible, .app.open { z-index: 10; }
+  .app:focus-visible { outline: 2px solid var(--steel-light); outline-offset: 3px; }
+  .app .where { color: var(--muted); font-size: 13px; margin-top: var(--s2); }
+  .preview { height: 196px; overflow: hidden; position: relative; margin-bottom: var(--s3); border-radius: 10px; }
+  .preview::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to bottom, rgba(246,247,250,0), #F6F7FA); pointer-events: none; }
+  .pop { position: absolute; z-index: 30; top: -24px; left: -12%; width: 124%; opacity: 0; transform: scale(.94) translateY(8px); pointer-events: none;
+    transition: opacity 200ms ease, transform 320ms var(--spring); }
+  .app:hover .pop, .app:focus-visible .pop, .app.open .pop { opacity: 1; transform: none; pointer-events: auto; }
+  .pop .mock { box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 32px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(122,174,200,.35); font-size: 13.5px; }
+  .pop .cap { margin-top: 10px; text-align: center; color: var(--steel-pale); font-size: 13px; }
+  @media (max-width: 860px) { .pop { left: 0; width: 100%; top: -12px; } }
+  @media (prefers-reduced-motion: reduce) { .app, .pop { transition: opacity 150ms ease; } .app:hover { transform: none; } }
+
+  .mock { background: #F6F7FA; color: #1B2333; border-radius: 10px; overflow: hidden; font-size: 12.5px; line-height: 1.45; }
+  .mock-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #E9ECF2; border-bottom: 1px solid #D9DEE7; font-size: 12px; color: #4A5568; font-weight: 500; }
+  .mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: #C9CFDA; display: inline-block; }
+  .mock .n { text-align: right; font-family: 'DM Mono', monospace; font-variant-numeric: tabular-nums; }
+  /* plan: budget sheet */
+  .sheet { width: 100%; border-collapse: collapse; }
+  .sheet th { font-weight: 500; color: #6B7488; font-size: 11px; text-align: right; padding: 6px 10px; border-bottom: 1px solid #D9DEE7; background: #EEF1F5; }
+  .sheet th:first-child, .sheet td:first-child { text-align: left; }
+  .sheet td { padding: 6px 10px; border-bottom: 1px solid #E4E8EE; background: var(--white); }
+  .sheet td.input { background: #FFFBEA; }
+  .sheet tr.flag td.input { background: #FDECEA; box-shadow: inset 0 0 0 1.5px #C0564A; }
+  .sheet tr.calc-head th { background: #EEF1F5; border-top: 1px solid #D9DEE7; }
+  .sheet tr.calc td { background: #F6F7FA; color: #4A5568; }
+  .flagnote { margin: 8px 10px 10px; padding: 8px 10px; border-left: 3px solid #C0564A; background: #FDF3F2; color: #6B2A21; font-size: 12px; }
+  /* track: memo */
+  .memo { padding: 12px 14px 14px; }
+  .memo .subj { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+  .ol-tools { display: flex; gap: 6px; padding: 6px 12px; background: var(--white); border-bottom: 1px solid #E1E5EC; }
+  .ol-tools span { font-size: 11px; color: #3A4559; padding: 2px 8px; border: 1px solid #D9DEE7; border-radius: 4px; }
+  .ol-from { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; margin: 6px 0 12px; padding-bottom: 10px; border-bottom: 1px solid #E1E5EC; }
+  .ol-from .av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 600; color: var(--white); background: var(--navy); }
+  .ol-from b { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+  .ol-from small { display: block; font-size: 11px; color: #6B7488; }
+  .ol-from .ol-date { align-self: start; }
+  .memo { background: var(--white); }
+  .memo .lead { font-weight: 500; margin-bottom: 8px; }
+  .memo ul { margin: 0; padding-left: 16px; display: grid; gap: 5px; color: #3A4559; }
+  .memo .watch { margin-top: 10px; padding-top: 8px; border-top: 1px solid #E1E5EC; color: #6B7488; font-size: 12px; }
+  /* ask: chat */
+  .chat { padding: 12px; display: grid; gap: 10px; }
+  .msg { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; }
+  .msg .av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 600; color: var(--white); background: #8A93A5; }
+  .msg.bot .av { background: var(--navy); }
+  .msg .who { font-size: 11px; color: #6B7488; margin-bottom: 2px; }
+  .bubble { background: var(--white); border: 1px solid #E1E5EC; border-radius: 8px; padding: 8px 10px; }
+  .msg.me .bubble { background: #E8EBF5; border-color: #D6DBEA; }
+  .bubble table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; }
+  .bubble td { padding: 3px 0; border-bottom: 1px solid #EDF0F4; }
+  .bubble .tie { margin-top: 6px; font-size: 11.5px; }
+
+  /* after-handoff options */
+  .after { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .after div { border-top: 1px solid var(--line); padding-top: var(--s2); }
+  .after b { display: block; font-weight: 600; }
+  .after span { color: var(--steel-pale); font-size: 15px; font-weight: 300; }
+  @media (max-width: 860px) { .after { grid-template-columns: 1fr; } }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .list { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s2); }
+  .list li { padding-left: 28px; position: relative; color: var(--steel-pale); }
+  .list li::before { content: ''; position: absolute; left: 0; top: 9px; width: 14px; height: 8px; border-left: 2px solid var(--steel-light); border-bottom: 2px solid var(--steel-light); transform: rotate(-45deg); }
+  .panel { background: var(--navy-mid); border: 1px solid var(--line); border-radius: 14px; padding: var(--s4); box-shadow: 0 20px 50px -24px rgba(0,0,0,.6); }
+  .panel p { color: var(--steel-pale); }
+  .panel p + p { margin-top: var(--s2); }
+  .panel .quote { color: var(--white); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; }
+  .sig { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s3); }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--steel); }
+  .sig a { color: var(--steel-light); font-size: 14px; }
+  .sig a:hover { color: var(--white); }
+  .sig a:focus-visible { outline: 2px solid var(--steel-light); outline-offset: 3px; border-radius: 2px; }
+
+  .cta { padding: var(--s6) 0; border-top: 1px solid var(--line); background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(74,127,165,.22), transparent 70%); }
+  .cta .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+  .cta .card { border: 1px solid var(--line); border-radius: 14px; padding: var(--s4); background: rgba(19,34,64,.6); display: flex; flex-direction: column; gap: var(--s2); align-items: flex-start; }
+  .cta .card.main { background: var(--navy-light); border-color: rgba(122,174,200,.4); }
+  .cta h2 { font-size: clamp(28px, 3.2vw, 38px); }
+  .cta p { color: var(--steel-pale); }
+  .cta .btn { margin-top: auto; }
+  @media (max-width: 860px) { .cta .wrap { grid-template-columns: 1fr; } }
+  footer { border-top: 1px solid var(--line); padding: var(--s3) 0 var(--s5); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+  footer a:hover { color: var(--white); }
+  footer a:focus-visible { outline: 2px solid var(--steel-light); outline-offset: 3px; }
+
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--white); color: var(--navy); padding: 8px 14px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  [id] { scroll-margin-top: 88px; }
+  .menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; border-radius: 8px; color: var(--white); cursor: pointer; }
+  .menu-btn:hover { background: rgba(122,174,200,.12); }
+  .menu-btn:active { background: rgba(122,174,200,.2); }
+  .menu-btn:focus-visible { outline: 2px solid var(--steel-light); outline-offset: 2px; }
+  .menu-btn svg { display: block; }
+  .menu-btn .x { display: none; }
+  .menu-btn[aria-expanded="true"] .x { display: block; }
+  .menu-btn[aria-expanded="true"] .bars { display: none; }
+  nav .wrap.menu { display: block; height: auto; border-top: 1px solid var(--line); padding-top: var(--s1); padding-bottom: var(--s3); }
+  nav .wrap.menu[hidden] { display: none; }
+  .menu a { display: block; padding: 12px 0; color: var(--steel-pale); text-decoration: none; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .menu a:hover, .menu a[aria-current] { color: var(--white); }
+  .menu a:focus-visible { outline: 2px solid var(--steel-light); outline-offset: 2px; border-radius: 2px; }
+  .menu a.btn { display: none; margin-top: var(--s2); border-bottom: 0; justify-content: center; color: var(--white); padding: 14px 24px; }
+  @media (min-width: 861px) { nav .wrap.menu { display: none; } }
+  @media (max-width: 860px) { .menu-btn { display: inline-flex; } }
+  @media (max-width: 480px) { .navlinks .btn { display: none; } .menu a.btn { display: flex; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav>
+  <div class="wrap">
+    <a href="/" aria-label="Financial Rider home"><img src="/assets/logo-simple.svg" alt="Financial Rider" /></a>
+    <div class="navlinks">
+      <a href="#assessment">Assess</a>
+      <a href="#foundation">Foundation</a>
+      <a href="#applications">Applications</a>
+      <a href="/about">About</a>
+      <a class="btn btn-primary" href="#assessment">Book an assessment</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <svg class="bars" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap menu" id="menu" hidden>
+    <a href="#assessment">Assess</a>
+    <a href="#foundation">Foundation</a>
+    <a href="#applications">Applications</a>
+    <a href="/about">About</a>
+    <a class="btn btn-primary" href="#assessment">Book an assessment</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Is your data ready for AI?</h1>
+      <p class="lede">Most finance data isn't. We map your systems, test how clean the data is, and check that it ties to your books before AI touches it.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#assessment">Book an AI data readiness assessment</a>
+        <a class="btn btn-quiet" href="#pillars">How it works</a>
+      </div>
+      <p class="byline">For multi-site companies with a lean finance team. Built by a finance leader who has run FP&amp;A at PE-backed companies.</p>
+    </div>
+
+    <div class="show playing" id="show">
+      <div class="stage">
+
+        <div class="ask slide active" id="p-score" role="tabpanel" aria-labelledby="t-score">
+          <div class="sc-head">
+            <div><small>AI data readiness scorecard</small><strong>Sample 24-site group</strong></div>
+            <span class="verdict">Foundation build recommended</span>
+          </div>
+          <ul class="sc-rows">
+            <li><b>Data map</b><span class="d">7 source systems mapped. 2 have no clear owner.</span><span class="st a">Gaps</span></li>
+            <li><b>Data quality</b><span class="d">4 sites in the wrong region. Revenue defined two ways.</span><span class="st r">Not ready</span></li>
+            <li><b>Finance tie-out</b><span class="d">Revenue ties to the GL. EBITDA is off by $181K across 3 months.</span><span class="st r">Not ready</span></li>
+            <li><b>Architecture</b><span class="d">A semantic model exists, but nothing marks which months are closed.</span><span class="st a">Gaps</span></li>
+            <li><b>Stakeholders</b><span class="d">CFO and 6 site leaders interviewed. Variance work takes 4 days a month.</span><span class="st g">Done</span></li>
+          </ul>
+          <div class="sc-foot"><b>First application: Track, monthly variance</b><span>Sample data. Every assessment ends with a scorecard like this.</span></div>
+        </div>
+
+        <div class="ask slide" id="p-answer" role="tabpanel" aria-labelledby="t-answer">
+
+      <div class="ask-q"><small>Same question, same AI</small><strong>Why is Region 3 EBITDA behind budget this year?</strong></div>
+      <div class="answers">
+        <div class="ans raw">
+          <div class="src">On your raw data</div>
+          <div class="big">−$412,800</div>
+          <ul>
+            <li>Counted November, which hasn't closed</li>
+            <li>Mixed two definitions of revenue</li>
+            <li>Missed two sites mapped to the wrong region</li>
+          </ul>
+        </div>
+        <div class="ans good">
+          <div class="src">On a foundation we build</div>
+          <div class="big">−$231,400</div>
+          <table>
+            <tr><td>Revenue</td><td class="n neg">−$642,100</td></tr>
+            <tr><td>Variable cost, flexed</td><td class="n pos">+$411,900</td></tr>
+            <tr><td>Fixed cost</td><td class="n neg">−$1,200</td></tr>
+            <tr class="total"><td>EBITDA vs budget</td><td class="n neg">−$231,400</td></tr>
+          </table>
+          <div class="tie"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ties to the books through October</div>
+        </div>
+      </div>
+      <div class="ask-foot">Sample data. Wrong answers like this come from the data, not the AI.</div>
+        </div>
+
+        <div class="ask slide" id="p-map" role="tabpanel" aria-labelledby="t-map">
+          <div class="ask-q"><small>Your data map</small><strong>Where every number comes from</strong></div>
+          <div class="map">
+            <ul class="srcs">
+              <li><b>General ledger</b><span class="st g">Ties monthly</span></li>
+              <li><b>Practice management</b><span class="st a">2 sites unmapped</span></li>
+              <li><b>Payroll</b><span class="st g">Ties monthly</span></li>
+              <li><b>HR roster</b><span class="st r">No owner, stale since June</span></li>
+              <li><b>Budget files</b><span class="st a">3 versions in use</span></li>
+            </ul>
+            <svg class="wires" viewBox="0 0 44 250" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 25 C 22 25, 22 125, 44 125"/>
+              <path class="bad" d="M0 75 C 22 75, 22 125, 44 125"/>
+              <path d="M0 125 L 44 125"/>
+              <path class="bad" d="M0 175 C 22 175, 22 125, 44 125"/>
+              <path class="bad" d="M0 225 C 22 225, 22 125, 44 125"/>
+            </svg>
+            <div class="model">
+              <strong>One model AI can read</strong>
+              <ul>
+                <li><i class="ok">✓</i>One site hierarchy</li>
+                <li><i class="ok">✓</i>Revenue defined once</li>
+                <li><i class="no">✕</i>Closed months flagged</li>
+                <li><i class="no">✕</i>Budget version locked</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ask-foot">Sample data. Dashed lines are the connections the foundation fixes.</div>
+        </div>
+
+      </div>
+      <div class="tabs" role="tablist" aria-label="Examples">
+        <button class="tab" role="tab" id="t-score" aria-controls="p-score" aria-selected="true">The scorecard<span class="bar"></span></button>
+        <button class="tab" role="tab" id="t-answer" aria-controls="p-answer" aria-selected="false" tabindex="-1">Same question, two answers<span class="bar"></span></button>
+        <button class="tab" role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1">Your data map<span class="bar"></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="proof">
+  <div class="wrap">
+    <div class="item"><strong>Built by a finance leader</strong><span>Seven years in finance, most of it FP&amp;A at PE-backed companies. We know which numbers have to tie.</span></div>
+    <div class="item"><strong>Finance and data in one engagement</strong><span>The person who checks your numbers also builds your model. Nothing gets lost between them.</span></div>
+    <div class="item"><strong>Works with your existing tools</strong><span>Power BI, Fabric, SQL and the Excel your GMs already use. No new platform to buy.</span></div>
+  </div>
+</div>
+
+<section class="block" id="pillars">
+  <div class="wrap">
+    <div class="head">
+      <h2>Three steps from raw data to analysis you can trust.</h2>
+      <p class="lede">Every engagement starts with the assessment. What it finds sets what we build first.</p>
+    </div>
+    <div class="path">
+      <svg class="bypass" viewBox="0 0 600 72" preserveAspectRatio="none" aria-hidden="true"><path d="M2 72 C 2 18, 40 18, 120 18 L 480 18 C 560 18, 598 18, 598 72" vector-effect="non-scaling-stroke"/></svg>
+      <span class="bypass-label">Already AI-ready? Let's start building.</span>
+      <div class="pillars">
+        <div class="pillar first">
+          <div class="name">Assess</div>
+          <div class="when">Every engagement starts here</div>
+          <p>We map every data source, measure how clean it is, check it against your books and review whether your architecture can carry AI. You leave with a verdict and the first problem worth solving.</p>
+          <div class="price"><span>Fixed fee, credited toward your build</span><a class="more" href="#assessment">What you get</a></div>
+        </div>
+        <div class="pillar maybe">
+          <div class="name">Foundation</div>
+          <div class="when">AI-ready data</div>
+          <p>One semantic model that AI can read, tied out line by line and scoped to your first application so it doesn't sprawl. Then we keep it maintained.</p>
+          <p class="skip-note">Already AI-ready? Let's start building.</p>
+          <div class="price"><span>Fixed scope, then a monthly upkeep plan</span><a class="more" href="#foundation">How it's built</a></div>
+        </div>
+        <div class="pillar">
+          <div class="name">Applications</div>
+          <div class="when">Where the work gets done</div>
+          <p>Your budget cycle, monthly variance and a finance analyst in Teams, all running on the same data. Start with the one that hurts most and add the rest when you're ready.</p>
+          <div class="price"><span>Monthly, per application</span><a class="more" href="#applications">See the applications</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block light" id="assessment">
+  <div class="wrap">
+    <div class="head">
+      <h2>Every engagement starts with a data assessment.</h2>
+      <p class="lede">Most data audits check the pipes. We check the pipes and the numbers: how your data is built, how clean it is, and whether it ties to your books.</p>
+    </div>
+    <div class="assess">
+      <ul class="gets">
+        <li><b>A map of your data</b><span>Every source system, from the GL and payroll to practice management and budget files: how they connect, who owns them, and where the gaps are.</span></li>
+        <li><b>Data quality</b><span>Where records are missing, duplicated or inconsistent, like sites mapped to the wrong region or revenue defined two ways.</span></li>
+        <li><b>Finance tie-out</b><span>Your key numbers, by site and month, checked against the books. If they don't tie, we find out why.</span></li>
+        <li><b>Architecture review</b><span>How your warehouse, models and refreshes are built, and whether an AI layer can sit on top: one hierarchy, clear definitions, the right security.</span></li>
+        <li><b>Stakeholder interviews</b><span>What your CFO, FP&amp;A and site leaders need from the data, and where their hours go today.</span></li>
+        <li><b>Verdict and roadmap</b><span>Our recommended path forward: whether you need a foundation, what to build first, and what it will take.</span></li>
+      </ul>
+      <div class="terms">
+        <h3>A fixed fee, credited toward your build.</h3>
+        <p>One fixed price, agreed before we start. If you go on to build with us, the full fee comes off the build.</p>
+        <p>You keep the deliverable either way.</p>
+        <a class="btn btn-dark" href="mailto:carter.gardner@financialrider.com?subject=AI%20data%20readiness%20assessment">Book an assessment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="foundation">
+  <div class="wrap">
+    <div class="head">
+      <h2>Build the foundation.</h2>
+      <p class="lede">Most finance AI fails on the data, not the model. We close the gaps the assessment finds before anything runs on top.</p>
+    </div>
+    <div class="found">
+      <div><h3>Foundation</h3><p class="sub">AI-ready data</p></div>
+      <p>Finance and operational data in one Power BI semantic model that AI can read. It's built by someone who knows which numbers must tie: closed months, site hierarchies, budget periods and the definitions your board uses. The scope is fixed up front and tied to your first application.</p>
+      <div class="after">
+          <div><b>We maintain it</b><span>A monthly plan. New sites, system changes and chart-of-accounts moves get handled as they happen.</span></div>
+          <div><b>We train your team</b><span>Documentation and hands-on training so your FP&amp;A team can run it.</span></div>
+          <div><b>Yearly check</b><span>We rerun the quality and tie-out checks so you know it still holds.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="applications" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Applications that run on your foundation.</h2>
+      <p class="lede">Each application runs monthly on the same foundation. Start with one, and add the next when you're ready.</p>
+    </div>
+    <div class="stack">
+      <div class="apps">
+        <div class="app" tabindex="0" aria-label="Plan: preview of a site budget sheet">
+          <div class="preview"><div class="mock" data-mock="plan">
+            <div class="mock-bar"><i></i><i></i><i></i>FY27 budget: Site 12</div>
+            <table class="sheet">
+              <tr><th>Drivers</th><th>FY26 actual</th><th>FY27 input</th></tr>
+              <tr><td>Cases</td><td class="n">9,840</td><td class="n input">10,430</td></tr>
+              <tr><td>Net revenue per case</td><td class="n">$428</td><td class="n input">$430</td></tr>
+              <tr class="flag"><td>Clinical FTEs</td><td class="n">14.0</td><td class="n input">16.5</td></tr>
+              <tr><td>Cost per FTE</td><td class="n">$84,300</td><td class="n input">$86,000</td></tr>
+              <tr class="calc-head"><th>Calculated</th><th></th><th></th></tr>
+              <tr class="calc"><td>Net revenue</td><td class="n">4,211,520</td><td class="n">4,484,900</td></tr>
+              <tr class="calc"><td>Clinical staff cost</td><td class="n">1,180,200</td><td class="n">1,419,000</td></tr>
+              <tr class="calc"><td>Cases per FTE</td><td class="n">703</td><td class="n">632</td></tr>
+            </table>
+            <div class="flagnote">Clinical FTEs up 18% on 6% more cases, so cases per FTE drop from 703 to 632. New hires planned, or bring it in line?</div>
+          </div></div>
+          <div class="name">Plan</div><div class="what">Your budget cycle, run with AI</div>
+          <p>A reconciled, board-ready budget in weeks instead of months. GMs enter a few drivers in the Excel they already use, and the math and the checks run behind it.</p>
+          <div class="where">Lives in Excel</div>
+        </div>
+        <div class="app" tabindex="0" aria-label="Track: preview of a Monday memo">
+          <div class="preview"><div class="mock" data-mock="track">
+            <div class="mock-bar"><i></i><i></i><i></i>Inbox</div>
+            <div class="ol-tools"><span>Reply</span><span>Reply all</span><span>Forward</span></div>
+            <div class="memo">
+              <div class="subj">Monday memo: October close</div>
+              <div class="ol-from">
+                <div class="av">FR</div>
+                <div><b>Finance analyst</b><small>To: Finance team</small></div>
+                <small class="ol-date">Mon 11/16/2026 7:00 AM</small>
+              </div>
+              <div class="lead">EBITDA is $48K behind budget for October. Region 2 accounts for all of it.</div>
+              <ul>
+                <li>Two sites drove 80% of the miss: supply cost up 14% on flat volume.</li>
+                <li>Labor is back on plan after September's overtime.</li>
+                <li>Year to date, EBITDA is still $112K ahead of budget.</li>
+              </ul>
+              <div class="watch">Watch: Site 7 collections have lagged for three months running.</div>
+            </div>
+          </div></div>
+          <div class="name">Track</div><div class="what">Monthly variance, automated</div>
+          <p>Budget vs actual the moment the month closes, with drift flagged early and a Monday memo that tells you what changed and why.</p>
+          <div class="where">Lands in your inbox and Teams</div>
+        </div>
+        <div class="app" tabindex="0" aria-label="Ask: preview of a finance question in Teams">
+          <div class="preview"><div class="mock" data-mock="ask">
+            <div class="mock-bar"><i></i><i></i><i></i>Teams: Finance analyst</div>
+            <div class="chat">
+              <div class="msg me"><div class="av">JR</div><div><div class="who">Regional VP</div><div class="bubble">Which sites are furthest behind budget on EBITDA this year?</div></div></div>
+              <div class="msg bot"><div class="av">FR</div><div><div class="who">Finance analyst</div><div class="bubble">Three sites account for most of the gap, through October:
+                <table>
+                  <tr><td>Site 7</td><td class="n neg">−$96,400</td></tr>
+                  <tr><td>Site 3</td><td class="n neg">−$71,200</td></tr>
+                  <tr><td>Site 11</td><td class="n neg">−$38,900</td></tr>
+                </table>
+                Site 7 is mostly collections. Sites 3 and 11 are supply cost.
+                <div class="tie"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ties to the books through October</div>
+              </div></div></div>
+            </div>
+          </div></div>
+          <div class="name">Ask</div><div class="what">An FP&amp;A analyst in Teams</div>
+          <p>Anyone on the team asks a finance question in plain English and gets a reasoned answer that ties to the model.</p>
+          <div class="where">Lives in Microsoft Teams</div>
+        </div>
+      </div>
+      <p class="rests">Sample data. Hover or tap a preview to see it full size. Need something else built on your data? We scope it the same way.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <div class="wrap">
+    <div class="head">
+      <h2>Finance, data engineering and AI. Usually three hires.</h2>
+      <p class="lede">Most finance AI projects stall between the people who know the numbers and the people who build the data. We handle both, so nothing gets lost in translation.</p>
+    </div>
+    <div class="meet">
+      <div><h3>Finance</h3><p>Seven years in finance, most of it in FP&amp;A at PE-backed companies. We know which numbers must tie, how a close really works, and what your sponsor will ask next.</p></div>
+      <div><h3>Data engineering</h3><p>We build the SQL, Fabric and Power BI semantic models ourselves, with finance and operational data mapped to one hierarchy.</p></div>
+      <div><h3>AI</h3><p>We layer AI on top of that model, so your team gets fast, accurate analysis it can trust.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Three recent engagements.</h2>
+      <p class="lede">Recent work with lean finance teams at PE-backed companies.</p>
+    </div>
+    <ul class="eng">
+      <li><div class="who">PE-backed oral surgery platform</div><div class="gap">FP&amp;A and AI enablement</div><p>Ran FP&amp;A and the budget cycle, then built a live AI analyst in Teams that the operations and finance leaders use to answer questions from the platform's own data.</p></li>
+      <li><div class="who">PE-backed OB/GYN platform</div><div class="gap">Budget, capex and cash flow</div><p>Finalized the annual budget and the capex ROI analysis, and built a cash flow model across every subsidiary from scratch.</p></li>
+      <li><div class="who">Marina private equity fund</div><div class="gap">Reporting and AI enablement</div><p>Set up finance reporting for the home office team, and brought AI into how they use it.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="about" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>Your data never leaves your walls.</h2>
+      <p class="lede" style="margin-top:24px">Healthcare and multi-site finance teams need to know where their data goes. The short answer is nowhere new.</p>
+      <ul class="list">
+        <li>Everything runs in your own cloud environment, under your IT team's controls.</li>
+        <li>You own the AI account and key, and you see every dollar of usage.</li>
+        <li>Your data is never used to train any model.</li>
+        <li>We sign BAAs, and AI reads only what your existing permissions allow.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <p class="quote">"At every PE-backed company I've worked for, the data wasn't ready for the questions leadership was asking. Financial Rider brings the playbook I built there to your team."</p>
+      <p>Financial Rider is Carter Gardner, a Senior Director of Finance who has led FP&amp;A at PE-backed healthcare companies and consulted with finance teams on top of it. He scopes every engagement himself and works with a small bench of data engineers on larger builds.</p>
+      <div class="sig"><img class="avatar" src="/assets/carter.jpg" alt="Carter Gardner" /><div><strong>Carter Gardner</strong><br /><a href="/about">Read Carter's story</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="start">
+  <div class="wrap">
+    <div class="card main">
+      <h2>Find out if your data is ready for AI.</h2>
+      <p>Book the assessment. We'll start with a 30-minute call about your systems, your data and the questions your team can't answer today.</p>
+      <a class="btn btn-primary" href="mailto:carter.gardner@financialrider.com?subject=AI%20data%20readiness%20assessment">Book an assessment</a>
+    </div>
+    <div class="card">
+      <h2>Meet the founder.</h2>
+      <p>Read how a finance leader, a few data models and a band's rider turned into Financial Rider.</p>
+      <a class="btn btn-quiet" href="/about">Read Carter's story</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>© 2026 Financial Rider</span><span style="display:flex;gap:24px"><a href="https://www.linkedin.com/in/carter-gardner-750b28137/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:carter.gardner@financialrider.com">carter.gardner@financialrider.com</a></span></div></footer>
+<script>
+  // Each preview gets a full-size copy that opens on hover, keyboard focus or tap.
+  document.querySelectorAll('.app').forEach(function (app) {
+    var mock = app.querySelector('.mock');
+    var pop = document.createElement('div');
+    pop.className = 'pop';
+    pop.setAttribute('aria-hidden', 'true');
+    pop.appendChild(mock.cloneNode(true));
+    app.appendChild(pop);
+    app.addEventListener('click', function () {
+      var wasOpen = app.classList.contains('open');
+      document.querySelectorAll('.app.open').forEach(function (a) { a.classList.remove('open'); });
+      if (!wasOpen) app.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.app')) document.querySelectorAll('.app.open').forEach(function (a) { a.classList.remove('open'); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('.app.open').forEach(function (a) { a.classList.remove('open'); a.blur(); });
+  });
+</script>
+<script>
+  // Hero showcase: rotates every 8s, pauses on hover/focus, stops once someone picks a tab.
+  (function () {
+    var show = document.getElementById('show');
+    var tabs = Array.prototype.slice.call(show.querySelectorAll('.tab'));
+    var panels = Array.prototype.slice.call(show.querySelectorAll(".slide"));
+    var i = 0, timer = null, stopped = false;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function select(n) {
+      i = (n + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach(function (p, k) { p.classList.toggle('active', k === i); });
+      var bar = tabs[i].querySelector('.bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    }
+    function start() { if (stopped || reduce) return; clearInterval(timer); timer = setInterval(function () { select(i + 1); }, 8000); show.classList.add('playing'); show.classList.remove('paused'); }
+    function pause() { clearInterval(timer); show.classList.add('paused'); }
+    function stop() { stopped = true; clearInterval(timer); show.classList.remove('playing', 'paused'); }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { stop(); select(k); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { stop(); select(k + (e.key === 'ArrowRight' ? 1 : -1)); tabs[i].focus(); }
+      });
+    });
+    show.addEventListener('mouseenter', pause); show.addEventListener('mouseleave', start);
+    show.addEventListener('focusin', pause); show.addEventListener('focusout', start);
+    if (reduce) show.classList.remove('playing');
+    start();
+  })();
+</script>
+<script>
+  // Mobile menu: the button toggles the panel; Escape or picking a link closes it.
+  (function () {
+    var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+    function set(open) { btn.setAttribute('aria-expanded', open); menu.hidden = !open; }
+    btn.addEventListener('click', function () { set(menu.hidden); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); }
+    });
+    window.matchMedia('(min-width: 861px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+  })();
+</script>
+</body>
+</html>
