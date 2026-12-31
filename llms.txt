@@ -1,0 +1,29 @@
+# Financial Rider
+
+> AI data readiness for multi-site finance teams. Financial Rider checks whether a company's finance and operational data is ready for AI, builds the data foundation, and runs finance applications on it. Founded by Carter Gardner, a finance leader with seven years in finance, most of it FP&A at PE-backed companies. Based in Dallas, Texas; works with companies across the US.
+
+## Who it's for
+- Multi-site companies (healthcare roll-ups first, any multi-location business) with a lean finance team of 1-5 people
+- CFOs, VPs of Finance and FP&A leads, often at private equity-backed portfolio companies
+
+## How it works
+1. **AI Data Readiness Assessment** (every engagement starts here): a fixed-fee review that maps every data source, measures data quality, ties key numbers to the books by site and month, reviews whether the architecture can carry AI, and interviews stakeholders. It ends with a verdict and the first application worth building. The fee is credited toward the build.
+2. **Foundation**: only if the assessment calls for it. One Power BI semantic model that AI can read, tied out line by line and scoped to the first application, then maintained on a monthly plan (or handed to the client's team with training).
+3. **Applications**: monthly, per application, all on the same foundation.
+   - Plan: an AI-run budget cycle in the Excel the GMs already use
+   - Track: automated monthly budget-vs-actual variance with a Monday memo
+   - Ask: an FP&A analyst in Microsoft Teams that answers finance questions in plain English, tied to the books
+
+## What makes it different
+- Finance, data engineering and AI in one engagement: the person who checks the numbers also builds the model
+- Works with existing tools (Power BI, Microsoft Fabric, SQL, Excel); no new platform to buy
+- Data stays in the client's own cloud environment; the client owns the AI account; data is never used to train models; BAAs available
+
+## Pages
+- [Home](https://financialrider.com/): the three steps, the assessment, sample applications, security
+- [About Carter Gardner](https://financialrider.com/about): background and why the company is called Financial Rider
+
+## Contact
+- Book an assessment intro call: https://calendar.app.google/7k5w2pHADWMSMUXY9
+- Email: carter.gardner@financialrider.com
+- LinkedIn: https://www.linkedin.com/in/carter-gardner-750b28137/
